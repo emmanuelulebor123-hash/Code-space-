@@ -1,0 +1,18 @@
+name: Website Security Assessment
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  zap_scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: OWASP ZAP Baseline Scan
+        uses: zaproxy/action-baseline@v0.15.0
+        with:
+          target: 'https://www.bbtps.com'
+          allow_issue_writing: false
+          artifact_name: 'bbtps-security-report'
